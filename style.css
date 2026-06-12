@@ -1,0 +1,483 @@
+/* 기본 변수 정의 (라벤더 & 파스텔 테마) */
+:root {
+  --bg-color: #f7f8fc;
+  --card-bg: #ffffff;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --text-muted: #a0aec0;
+  --primary-color: #8e94f2;
+  --primary-light: #eef0ff;
+  --primary-dark: #767cdb;
+  --accent-color: #ff85a2;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 8px 20px rgba(142, 148, 242, 0.06);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Outfit', var(--font-main);
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 전역 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 20px 16px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* 앱 전체 컨테이너 */
+.app-container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 헤더 영역 */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+.logo-area h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.logo-sub {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 2px;
+}
+
+/* 연결 상태 표시기 */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.connection-status.online .status-dot {
+  background-color: #48bb78;
+  box-shadow: 0 0 8px rgba(72, 187, 120, 0.5);
+}
+
+.connection-status.offline .status-dot {
+  background-color: #e53e3e;
+  box-shadow: 0 0 8px rgba(229, 62, 62, 0.5);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+/* 입력 영역 */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+#clip-input {
+  width: 100%;
+  height: 90px;
+  padding: 16px;
+  padding-bottom: 28px; /* 배지 영역 확보 */
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  resize: none;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#clip-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(142, 148, 242, 0.12);
+}
+
+.input-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+
+/* 리스트 섹션 타이틀 */
+.list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 4px;
+}
+
+.section-title-row h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+  padding: 1px 8px;
+  border-radius: 12px;
+}
+
+.guide-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 클립 리스트 및 카드 */
+.clips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 200px;
+}
+
+.clip-card {
+  background-color: var(--card-bg);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  user-select: none; /* 롱프레스 시 텍스트 블록 지정 방지 */
+  -webkit-user-select: none;
+}
+
+.clip-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.clip-card:active {
+  transform: translateY(0);
+}
+
+/* 텍스트 내용 */
+.clip-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 2줄까지만 노출 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+
+/* 카드 하단 정보 행 */
+.clip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.clip-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 복사 버튼 */
+.copy-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform 0.1s ease;
+  background-color: var(--bg-color);
+}
+
+.copy-button:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.copy-button:active {
+  transform: scale(0.95);
+}
+
+/* 복사 완료 성공 상태 */
+.copy-button.success {
+  background-color: #e6fffa;
+  color: #319795;
+}
+
+/* 비어있는 상태 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  background-color: var(--card-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.empty-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 로딩 상태 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--primary-light);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 커스텀 우클릭 메뉴 (데스크톱 전용) */
+.custom-context-menu {
+  position: fixed;
+  display: none;
+  z-index: 1000;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  min-width: 110px;
+}
+
+.menu-delete-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e53e3e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.menu-delete-btn:hover {
+  background-color: #fff5f5;
+}
+
+/* 모바일 롱프레스 액션 시트 */
+.action-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1001;
+  display: none;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.action-sheet-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.action-sheet {
+  width: 100%;
+  background-color: var(--card-bg);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 16px 20px 24px 20px;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+}
+
+.action-sheet-overlay.active .action-sheet {
+  transform: translateY(0);
+}
+
+.action-sheet-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.action-sheet-indicator {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--border-color);
+}
+
+.action-sheet-header p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.action-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clip-preview-text {
+  background-color: var(--bg-color);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  max-height: 80px;
+  overflow-y: auto;
+  word-break: break-all;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.sheet-action-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform 0.1s ease;
+}
+
+.sheet-action-btn:active {
+  transform: scale(0.98);
+}
+
+.sheet-action-btn.copy-btn {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.sheet-action-btn.delete-btn {
+  background-color: #fff5f5;
+  color: #e53e3e;
+}
+
+.sheet-action-btn.cancel-btn {
+  background-color: var(--bg-color);
+  color: var(--text-secondary);
+  margin-top: 4px;
+}

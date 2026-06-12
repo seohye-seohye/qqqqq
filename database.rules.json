@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "users": {
+      "$userId": {
+        // 자신의 userId 경로에 한해 누구든지 자유롭게 읽고 쓸 수 있도록 허용
+        ".read": "true",
+        ".write": "true",
+        
+        "clips": {
+          "$clipId": {
+            // 들어오는 데이터에 필수 필드(text, createdAt)가 모두 있는지 검증
+            ".validate": "newData.hasChildren(['text', 'createdAt'])",
+            
+            "text": {
+              // text는 반드시 문자열이어야 하며, 공백이 아니어야 함
+              ".validate": "newData.isString() && newData.val().length > 0"
+            },
+            "createdAt": {
+              // createdAt은 시간 값(숫자 타임스탬프)이어야 함
+              ".validate": "newData.isNumber()"
+            },
+            // 위 정의된 필드 외에 임의의 필드 추가 금지
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

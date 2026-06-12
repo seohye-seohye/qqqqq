@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="저장 버튼 없이 복사만 하면 자동으로 기록이 쌓이는 초경량 클립보드 흐름 기록 시스템">
+  <title>Clipboard Saver (복붙 저장함)</title>
+  <!-- Google Fonts 연동 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- 스타일시트 연동 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 헤더 영역 -->
+    <header class="app-header">
+      <div class="logo-area">
+        <h1>Clipboard Saver</h1>
+        <span class="logo-sub">복붙 저장함</span>
+      </div>
+      <div class="connection-status" id="connection-status">
+        <span class="status-dot"></span>
+        <span class="status-text">연결 중...</span>
+      </div>
+    </header>
+
+    <!-- 입력창 영역 -->
+    <section class="input-section">
+      <div class="textarea-wrapper">
+        <textarea id="clip-input" placeholder="여기에 입력하거나 붙여넣으세요... (자동 저장)"></textarea>
+        <div class="input-badge">입력 / 붙여넣기</div>
+      </div>
+      <p class="input-hint">💡 화면 아무 곳에나 붙여넣기(Ctrl+V)해도 자동으로 저장됩니다.</p>
+    </section>
+
+    <!-- 복사 기록 리스트 영역 -->
+    <main class="list-section">
+      <div class="section-title-row">
+        <h2>최근 기록 <span class="counter" id="clip-counter">0/20</span></h2>
+        <span class="guide-text">우클릭 또는 길게 눌러 삭제</span>
+      </div>
+      
+      <div id="clips-list" class="clips-list">
+        <!-- 로딩 상태 -->
+        <div class="loading-state" id="loading-state">
+          <div class="spinner"></div>
+          <p>기록을 동기화하고 있습니다...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 커스텀 우클릭 컨텍스트 메뉴 (데스크톱용) -->
+  <div id="custom-context-menu" class="custom-context-menu">
+    <button id="menu-delete-btn" class="menu-delete-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/>
+      </svg>
+      삭제하기
+    </button>
+  </div>
+
+  <!-- 모바일 롱프레스용 하단 모달/액션 시트 -->
+  <div id="mobile-action-sheet-overlay" class="action-sheet-overlay">
+    <div id="mobile-action-sheet" class="action-sheet">
+      <div class="action-sheet-header">
+        <div class="action-sheet-indicator"></div>
+        <p>기록 작업</p>
+      </div>
+      <div class="action-sheet-body">
+        <div class="clip-preview-text" id="action-sheet-preview">선택된 텍스트 프리뷰...</div>
+        <button id="sheet-copy-btn" class="sheet-action-btn copy-btn">
+          📋 이 텍스트 다시 복사
+        </button>
+        <button id="sheet-delete-btn" class="sheet-action-btn delete-btn">
+          🗑️ 이 기록 삭제
+        </button>
+        <button id="sheet-cancel-btn" class="sheet-action-btn cancel-btn">
+          취소
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비즈니스 로직 연동 (ES 모듈 방식) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
